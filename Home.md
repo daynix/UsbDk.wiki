@@ -1,3 +1,5 @@
+[- Collecting logs from UsbDk driver](https://github.com/daynix/UsbDk/wiki/Collecting-logs-from-UsbDk-driver)
+
 ## Troubleshooting UsbDk installation
 
 UsbDk installation executes several simple tasks:

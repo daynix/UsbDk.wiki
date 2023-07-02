@@ -8,7 +8,7 @@ UsbDk installation executes several simple tasks:
 5. Updates registry to let the driver place itself to device stack of USB devices
 6. triggers reenumeration of all the USB devices on the machine
 
-If a problem happens on one of stages of the installation, the MSI installer is not informed what the exact problem is. There is also no UsbDk-specific log data in the MSI log file. Only information that the UsbDk's  returns to the Windows Installer is the error code:
+If a problem happens on one of stages of the installation, the MSI installer is not informed what the exact problem is. There is also no UsbDk-specific log data in the MSI log file. Only information that the UsbDk's [custom action](https://learn.microsoft.com/en-us/windows/win32/msi/custom-actions)  returns to the Windows Installer is the error code:
 - 0: success
 - 1: failure
 - 2: reboot required

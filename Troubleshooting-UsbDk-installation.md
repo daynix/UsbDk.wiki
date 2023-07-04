@@ -22,17 +22,23 @@ Example:<br>
 
 Specify log file in any writable local directory. If the installation fails try to review the log. If you decide to file the issue, attach the log
 
-### Unpack the MSI to the local directory
+### Additional logging of UsbDk installer
 
+It is possible that some details of installation failures are visible in the user-mode logs.
+Use [DebugView](https://learn.microsoft.com/en-us/sysinternals/downloads/debugview), run DebugView.exe as an administrator, capture Win32 and Global Win32 before starting install operation
+
+### Manual install of UsbDk
+
+**Unpack the MSI to the local directory:**
 Example:<br>
 `msiexec /a UsbDk_1.0.22_x64.msi /qb /l*v %cd%\unpack.log TARGETDIR=%cd%\xx`
 
-Check whether UsbDk driver is installed:<br>
+**Check whether UsbDk driver is installed:**<br>
 `sc query usbdk`
 If yes - check whether UsbDk driver is registered:<br>
 `reg query HKLM\SYSTEM\CurrentControlSet\Control\Class\{36fc9e60-c465-11cf-8056-444553540000} /v UpperFilters`
 
-If not installed and not registered - try to install it manually:
+**If not installed and not registered - try to install it manually:**
 - Open the administrator command line
 - CD to directory when you unpacked the UsbDk, folder "UsbDk Runtime Library"
 - Run `UsbDkController -i`
